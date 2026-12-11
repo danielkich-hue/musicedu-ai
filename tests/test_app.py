@@ -1,10 +1,11 @@
 import unittest
+from pathlib import Path
 from streamlit.testing.v1 import AppTest
 
 
 class InterfaceTests(unittest.TestCase):
     def test_generate_and_switch_language(self):
-        app = AppTest.from_file("app.py").run()
+        app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
         self.assertFalse(app.exception)
         app.button[0].click().run()
         self.assertFalse(app.exception)
